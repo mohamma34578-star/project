@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - الإدارة</title>
+    <link rel="stylesheet" href="style.css">
+    <style id="custom-style"></style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-with-back">
+            <h1>🔒 تسجيل الدخول إلى لوحة الإدارة</h1>
+            <a href="index.html" class="button secondary back-btn">🏠 العودة للرئيسية</a>
+        </div>
+
+        <p>يرجى إدخال كلمة المرور الخاصة بالإدارة للمتابعة.</p>
+
+        <form id="admin-login-form">
+            <label for="admin-password">كلمة المرور:</label>
+            <input type="password" id="admin-password" placeholder="أدخل كلمة المرور" required>
+            
+            <p id="error-message" class="limit-message" style="display:none; color: #e74c3c; margin-top: 10px;">❌ كلمة المرور غير صحيحة. يرجى المحاولة مرة أخرى.</p>
+
+            <button type="submit" class="button primary" style="margin-top: 20px;">➡️ تسجيل الدخول</button>
+        </form>
+    </div>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+    <script>
+        // مفاتيح مشروعك
+        const firebaseConfig = {
+            apiKey: "AIzaSyACtdE12rSLwH74BKYhfyP-gDbQ2T86HRE",
+            authDomain: "studentprojects-bf484.firebaseapp.com",
+            projectId: "studentprojects-bf484",
+            storageBucket: "studentprojects-bf484.firebasestorage.app",
+            messagingSenderId: "344933058251",
+            appId: "1:344933058251:web:198eaf2011fae9394ebd4e",
+            measurementId: "G-L91V21RN99"
+        };
+
+        // تهيئة Firebase والـ Firestore
+        const app = firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        // لن نحتاج لـ getAnalytics هنا في هذا المشروع البسيط
+    </script>
+
+    <script src="app.js"></script>
+</body>
+</html>

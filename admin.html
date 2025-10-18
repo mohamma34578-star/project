@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة الإدارة - التحكم</title>
+    <link rel="stylesheet" href="style.css">
+    <style id="custom-style"></style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-with-back">
+            <h1 id="page-title-admin">لوحة تحكم الإدارة</h1>
+            <a href="index.html" class="button secondary back-btn">🏠 العودة للرئيسية</a>
+        </div>
+
+        <section id="registration-status-section" class="admin-section" style="border: 2px solid var(--primary-color); padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+            <h2>🚦 التحكم بحالة التسجيل للطلاب</h2>
+            <p style="margin-bottom: 15px; font-weight: bold;">الحالة الحالية: <span id="registration-status-text"></span></p>
+            <button id="toggle-registration-btn" class="button primary"></button>
+        </section>
+
+        <section id="customize-settings" class="admin-section">
+            <h2>🎨 تخصيص الواجهة (العناوين والألوان)</h2>
+            <form id="customize-form">
+                <label for="studentTitleInput">عنوان صفحة الطالب:</label>
+                <input type="text" id="studentTitleInput" placeholder="مثال: تسجيل المشروع" required>
+
+                <label for="adminTitleInput">عنوان صفحة الإدارة:</label>
+                <input type="text" id="adminTitleInput" placeholder="مثال: لوحة تحكم الإدارة" required>
+
+                <label for="submitBtnTextInput">نص زر التسجيل/التعديل:</label>
+                <input type="text" id="submitBtnTextInput" placeholder="مثال: تسجيل المشروع" required>
+
+                <label for="primaryColorInput">اللون الأساسي (Primary Color):</label>
+                <input type="color" id="primaryColorInput" value="#3498db" required>
+
+                <button type="submit" class="button primary">💾 حفظ التخصيصات</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <section id="limit-settings" class="admin-section">
+            <h2>⚙️ إعدادات المشاريع</h2>
+            <form id="limit-form">
+                <label for="maxStudentsLimitInput">الحد الأقصى لعدد الطلاب في المشروع (1-10):</label>
+                <input type="number" id="maxStudentsLimitInput" min="1" max="10" value="2" required>
+                <button type="submit" class="button primary">💾 حفظ الحد الأقصى</button>
+            </form>
+        </section>
+        
+        <hr>
+
+        <section id="edit-project-section" class="admin-section hidden">
+            <h2>✏️ تعديل بيانات المشروع</h2>
+            <form id="edit-project-form">
+                <input type="hidden" id="editProjectId">
+
+                <label for="editProjectName">📝 اسم المشروع:</label>
+                <input type="text" id="editProjectName" placeholder="أدخل اسم المشروع" required>
+
+                <h3>👥 الطلاب المشاركون:</h3>
+                <div id="edit-students-container"></div>
+
+                <button type="button" id="add-edit-student-btn" class="button secondary">➕ إضافة طالب</button>
+                <p id="edit-limit-message" class="limit-message" style="display:none;">لقد وصلت إلى الحد الأقصى لعدد الطلاب المسموح به.</p>
+
+                <div class="form-buttons">
+                    <button type="submit" class="button primary">💾 حفظ التعديلات</button>
+                    <button type="button" id="cancel-edit-btn" class="button danger">❌ إلغاء</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="admin-projects" class="admin-section">
+            <h2>📋 إدارة المشاريع المسجلة</h2>
+            <div class="table-container">
+                <table id="admin-table">
+                    <thead>
+                        <tr>
+                            <th>تسلسل</th>
+                            <th>المشروع</th>
+                            <th>الطلاب المشاركون</th>
+                            <th>نوع الدراسة (الرئيسي)</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="export-data" class="admin-section">
+            <h2>📥 تصدير البيانات</h2>
+            <p>قم بتصدير جميع المشاريع المسجلة إلى ملف CSV (يمكن فتحه في Excel).</p>
+            <button id="export-btn" class="button secondary">📊 تصدير إلى ملف Excel (CSV)</button>
+        </section>
+    </div>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+    <script>
+        // مفاتيح مشروعك
+        const firebaseConfig = {
+            apiKey: "AIzaSyACtdE12rSLwH74BKYhfyP-gDbQ2T86HRE",
+            authDomain: "studentprojects-bf484.firebaseapp.com",
+            projectId: "studentprojects-bf484",
+            storageBucket: "studentprojects-bf484.firebasestorage.app",
+            messagingSenderId: "344933058251",
+            appId: "1:344933058251:web:198eaf2011fae9394ebd4e",
+            measurementId: "G-L91V21RN99"
+        };
+
+        // تهيئة Firebase والـ Firestore
+        const app = firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        // لن نحتاج لـ getAnalytics هنا في هذا المشروع البسيط
+    </script>
+
+    <script src="app.js"></script>
+</body>
+</html>
+ 

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة الطالب - تسجيل المشاريع</title>
+    <link rel="stylesheet" href="style.css">
+    <style id="custom-style"></style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-with-back">
+            <h1 id="page-title-student">تسجيل المشروع</h1>
+            <a href="index.html" class="button secondary back-btn">🏠 العودة للرئيسية</a>
+        </div>
+
+        <div class="info-box">
+            <p>📌 <strong>ملاحظة مهمة:</strong> بعد تسجيل المشروع، لن تتمكن من تعديله. للتعديل، يرجى التواصل مع الإدارة.</p>
+        </div>
+
+        <form id="project-form">
+            <label for="projectName">📝 اسم المشروع:</label>
+            <input type="text" id="projectName" placeholder="أدخل اسم المشروع" required>
+
+            <h2>👥 الطلاب المشاركون:</h2>
+            <div id="students-container">
+                </div>
+
+            <button type="button" id="add-student-btn" class="button secondary">➕ إضافة طالب</button>
+            <p id="limit-message" class="limit-message" style="display:none;">⚠️ لقد وصلت إلى الحد الأقصى لعدد الطلاب المسموح به لهذا المشروع.</p>
+
+            <button type="submit" id="submit-project-btn" class="button primary">✅ تسجيل المشروع</button>
+        </form>
+
+        <hr>
+
+        <h2>📊 المشاريع المسجلة</h2>
+        <div class="table-container">
+            <table id="projects-table">
+                <thead>
+                    <tr>
+                        <th>تسلسل</th>
+                        <th>اسم المشروع</th>
+                        <th>الطلاب المشاركون (الاسم ونوع الدراسة)</th>
+                        <th>تاريخ التسجيل</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+    </div>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+    <script>
+        // مفاتيح مشروعك
+        const firebaseConfig = {
+            apiKey: "AIzaSyACtdE12rSLwH74BKYhfyP-gDbQ2T86HRE",
+            authDomain: "studentprojects-bf484.firebaseapp.com",
+            projectId: "studentprojects-bf484",
+            storageBucket: "studentprojects-bf484.firebasestorage.app",
+            messagingSenderId: "344933058251",
+            appId: "1:344933058251:web:198eaf2011fae9394ebd4e",
+            measurementId: "G-L91V21RN99"
+        };
+
+        // تهيئة Firebase والـ Firestore
+        const app = firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        // لن نحتاج لـ getAnalytics هنا في هذا المشروع البسيط
+    </script>
+
+    <script src="app.js"></script>
+</body>
+</html>
+   
